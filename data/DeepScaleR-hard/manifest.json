@@ -1,0 +1,42 @@
+{
+  "dataset_name": "DeepScaleR-hard",
+  "description": "Paper-aligned zero-reward root/subproblem training corpus for TD-Grokking.",
+  "views": {
+    "root_only": {
+      "path": "data/DeepScaleR-hard/root_only.parquet",
+      "rows": 3788,
+      "unique_roots": 3788,
+      "variant_counts": {
+        "origin_only": 3788
+      },
+      "sha256": "c78317755fdaf05395f62cd72e5b3d0e6df1f0b263d029c1149f3a08cadc5c9a"
+    },
+    "sub_only": {
+      "path": "data/DeepScaleR-hard/sub_only.parquet",
+      "rows": 14717,
+      "unique_roots": 3788,
+      "variant_counts": {
+        "sub_only": 14717
+      },
+      "sha256": "9b0d01ab3452b996398de23eec6468c71d3941c0b2d3e768a76c6da2148751a1"
+    },
+    "mixed": {
+      "path": "data/DeepScaleR-hard/mixed.parquet",
+      "rows": 18505,
+      "unique_roots": 3788,
+      "variant_counts": {
+        "sub_only": 14717,
+        "origin_only": 3788
+      },
+      "sha256": "b65d869f90be63b1200de3228805536920e7dc18a265aa07fd9554a631077dc4"
+    }
+  },
+  "id_format": {
+    "root": "DeepScaleR-hard_000001",
+    "subproblem": "DeepScaleR-hard_000001_subproblem_1"
+  },
+  "dynamic_sampling_rules": {
+    "activate_subproblems": "0 successful rollouts out of 8 for a root row",
+    "retire_row": "at least 7 successful rollouts out of 8 for a root or subproblem row"
+  }
+}

@@ -1,0 +1,32 @@
+# Minimal config fragment for veRL GRPO with a dynamic root/subproblem sampler.
+
+data:
+  train_files: ${oc.env:TRAIN_DATA_PATH,${oc.env:PROJECT_ROOT}/data/DeepScaleR-hard/mixed.parquet}
+  val_files: ${oc.env:VAL_DATA_PATH,${oc.env:PROJECT_ROOT}/data/DeepScaleR-hard/root_only.parquet}
+  dataloader_num_workers: 0
+  max_prompt_length: 4096
+  max_response_length: 16384
+  sampler:
+    class_path: file://${oc.env:PROJECT_ROOT}/custom/research/td_grokking/dynamic_mix_sampler.py
+    class_name: DynamicMixCurriculumSampler
+    rollout_n: 8
+    root_low_correct_count: 0
+    easy_retire_correct_count: 7
+    window_steps: 1
+    correct_reward_min: 0.0
+    max_trace_items: 128
+    state_dir: ${oc.env:DYNAMIC_STATE_DIR}
+
+algorithm:
+  adv_estimator: grpo
+
+actor_rollout_ref:
+  rollout:
+    n: 8
+    temperature: 1.0
+
+trainer:
+  project_name: anonymous_td_grokking
+  experiment_name: dynamic_mix_grpo
+  logger: [console]
+  total_epochs: 1
